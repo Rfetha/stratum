@@ -113,8 +113,9 @@ def _render_pi_core_block(home: Path) -> str:
 def _wire_claude_global(home: Path) -> list[str]:
     warnings: list[str] = []
     c_agents = _tilde_path(core_dir(home) / "AGENTS.md", home)
+    c_method = _tilde_path(core_dir(home) / "docs" / "kodlama-metodolojisi.md", home)
     p_rules = _tilde_path(personal_dir(home) / "rules.md", home)
-    body = f"@{c_agents}\n@{p_rules}"
+    body = f"@{c_agents}\n@{c_method}\n@{p_rules}"
     claude_md = home / ".claude" / "CLAUDE.md"
     _, outside = upsert_managed_block(claude_md, CORE_BEGIN, CORE_END, body)
     for line in outside.splitlines():
@@ -131,14 +132,19 @@ def _wire_claude_global(home: Path) -> list[str]:
 def _wire_antigravity_global(home: Path) -> list[str]:
     warnings: list[str] = []
     c_agents = _posix_abs(core_dir(home) / "AGENTS.md")
+    c_method = _posix_abs(core_dir(home) / "docs" / "kodlama-metodolojisi.md")
     p_rules = _posix_abs(personal_dir(home) / "rules.md")
-    body = f"@[stratum-core]({c_agents})\n@[stratum-personal]({p_rules})"
+    body = f"@[stratum-core]({c_agents})\n@[stratum-methodology]({c_method})\n@[stratum-personal]({p_rules})"
     gem_dir = home / ".gemini" / "config"
     gem_agents = gem_dir / "AGENTS.md"
     upsert_managed_block(gem_agents, CORE_BEGIN, CORE_END, body)
 
     expanded_size = 0
-    for f in (core_dir(home) / "AGENTS.md", personal_dir(home) / "rules.md"):
+    for f in (
+        core_dir(home) / "AGENTS.md",
+        core_dir(home) / "docs" / "kodlama-metodolojisi.md",
+        personal_dir(home) / "rules.md",
+    ):
         if f.is_file():
             expanded_size += len(f.read_bytes())
     if expanded_size > ANTIGRAVITY_RULE_LIMIT:

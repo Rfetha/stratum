@@ -193,12 +193,20 @@ def _http(url: str, headers: dict[str, str]) -> bytes:
 
 def github_fetch(entry: Entry, scratch: Path) -> Path:
     scratch.mkdir(parents=True)
-    archive = scratch / "src.tar.gz"
-    archive.write_bytes(_http(f"https://codeload.github.com/{entry.repo}/tar.gz/{entry.commit}", {}))
-    with tarfile.open(archive) as tar:
-        tar.extractall(scratch / "x", filter="data")
-    (top,) = (scratch / "x").iterdir()
-    src = top / entry.path
+    cache_root = scratch.parent / "_tar_cache"
+    cache_root.mkdir(parents=True, exist_ok=True)
+    top_dir = cache_root / f"{entry.repo.replace('/', '__')}-{entry.commit}"
+    if not top_dir.is_dir():
+        archive = cache_root / f"{top_dir.name}.tar.gz"
+        archive.write_bytes(_http(f"https://codeload.github.com/{entry.repo}/tar.gz/{entry.commit}", {}))
+        extract_tmp = cache_root / f"{top_dir.name}.x"
+        with tarfile.open(archive) as tar:
+            tar.extractall(extract_tmp, filter="data")
+        (extracted,) = extract_tmp.iterdir()
+        extracted.rename(top_dir)
+        extract_tmp.rmdir()
+        archive.unlink(missing_ok=True)
+    src = top_dir / entry.path
     if not src.is_dir():
         raise SyncError(f"{entry.name}: {entry.path} @ {entry.commit[:7]} missing upstream")
     return src

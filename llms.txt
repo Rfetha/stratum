@@ -1,0 +1,85 @@
+# stratum
+
+> Layered, harness-agnostic AI-assisted SDLC package, workspace-scoped overlay manager, and vendor-neutral shared Markdown knowledge base for Claude Code, Antigravity (`agy`), OpenCode, and Pi.
+
+stratum is a zero-dependency Python >= 3.12 CLI installed via `uv tool install`. It is NOT a template repository to fork; it is a standalone core package onto which thin overlays (company, team, or research) are attached strictly inside registered workspace directories.
+
+## Quick Setup
+
+- Install core: `uv tool install git+https://github.com/Rfetha/stratum.git@v1.0.0 && stratum install`
+- One-command install with overlay: `stratum install --overlay github:<owner>/<repo> --workspace <dir>`
+- WSL2 sharing Windows `personal/` and `memory/`: `stratum install --share-with /mnt/c/Users/<user>/.stratum`
+- Maintainer local dev mode: `uv tool install --editable . && stratum install --dev <local-repo>`
+
+## Machine Layout (`~/.stratum/`)
+
+- `state.json` — Local OS state (core version/mode, overlays, workspaces, attached repos). Never share across OSes.
+- `core/` — Universal `AGENTS.md`, methodology, 27 design patterns, 29 skills, optional Pi example extensions.
+- `overlays/<name>/` — Materialized overlays (excluded from target repos via `<git-common-dir>/info/exclude`).
+- `personal/` — Cross-agent `rules.md` and `skills/` (personal skills override core; never overwritten by updates).
+- `memory/` — Vendor-neutral plain-Markdown knowledge base (`index.json`, `global/MEMORY.md`, `projects/<slug>/`).
+
+## Supported Agents (4)
+
+- **Claude Code:** `~/.claude/CLAUDE.md` managed block (`@~/.stratum/...`), `~/.claude/skills/*`; repo overlay uses `CLAUDE.local.md`, `.claude/skills/*`, `.mcp.json` (if untracked).
+- **Antigravity (`agy`):** `~/.gemini/config/AGENTS.md` (`@[label](path)`), `~/.gemini/config/skills.json`; repo overlay uses `.agents/rules/stratum-<name>.md`, `.agents/skills/*`.
+- **OpenCode:** `~/.config/opencode/opencode.json` `"instructions"` (absolute POSIX paths, preserves `"plugin"`), `~/.agents/skills/*`; repo overlay generates `opencode.json` (if untracked).
+- **Pi:** `~/.pi/agent/AGENTS.md` managed block with **inlined** core + methodology + personal rules (preserves user harness section outside markers), `~/.agents/skills/*`; repo overlay writes `AGENTS.md` (if untracked, inlined) and `.pi/mcp.json` (if untracked).
+
+## CLI Commands
+
+- `stratum install [--dev <dir>] [--share-with <dir>] [--replace-links] [--with-pi-extensions] [--overlay <src> --workspace <dir>] [--ref <ref>]`
+- `stratum status` — Summary of core, skills, overlays, and memory.
+- `stratum inspect [dir]` — Active overlay, skill mode, rules per agent, MCP status, and memory path for a directory.
+- `stratum doctor` — Checks core integrity, global rule blocks, broken links, dynamic plugin skill collisions, stale `@import` lines, OneDrive notes, and unmigrated Claude memories.
+- `stratum update [--core-only | --overlays-only]` — Checks latest compatible tag, refreshes overlays, and attaches newly cloned repos.
+- `stratum backup [dest.zip]` — Archives `personal/`, `memory/`, and `state.json`.
+- `stratum overlay add <github:owner/repo[@ref] | local:path> --workspace <dir> [--ref <ref>] [--dev] [--dry-run]`
+- `stratum overlay list` | `stratum overlay sync [name]` | `stratum overlay remove <name>`
+- `stratum skills list`
+- `stratum personal adopt <real-skill-dir>`
+- `stratum memory path [dir] [--init]` — Prints ONLY the canonical project memory path on stdout.
+- `stratum memory list` — Sorted by most recently modified `.md` descending.
+- `stratum memory search <query>` — Case-insensitive full-text search across `~/.stratum/memory/**/*.md`.
+- `stratum memory link [dir]` — Bridges `~/.claude/projects/<key>/memory` to `~/.stratum/memory/projects/<slug>/`.
+- `stratum memory migrate-claude [--dry-run] [--no-backup] [--include-temp]` — Recovers real `cwd` from session `.jsonl` files, skips empty/temp dirs, preserves sibling `MEMORY.md` as `MEMORY.top-level.md`, verifies copy count, keeps `.bak-<ts>` backup by default.
+- `stratum upstream {sync|check|outdated|update} [--root <dir>]` — Single-tree `skills.lock` maintainer CLI.
+
+## Shared Memory Protocol (For Agents)
+
+1. Read `~/.stratum/memory/global/MEMORY.md` and the `MEMORY.md` inside the directory printed by `stratum memory path` when project context matters.
+2. Write durable decisions, preferences, architecture facts, and lessons directly into `~/.stratum/memory/projects/<slug>/` (or `global/`) as Markdown — never into vendor-private folders.
+3. Use `stratum memory search <query>` to find prior notes across projects.
+
+## Overlay Manifest (`stratum-overlay.toml`)
+
+```toml
+[overlay]
+name = "example"
+version = "1.0.0"
+requires_core = ">=1.0.0,<2.0.0"
+core_repo = "Rfetha/stratum"
+core_pin = "v1.0.0"
+
+[rules]
+file = "AGENTS.md"       # optional
+
+[skills]
+dir = "skills"           # optional
+
+[mcp]
+file = "mcp.json"        # optional
+
+[lsp]
+opencode = "opencode-lsp.json"  # optional
+
+[git]
+mailmap = ".mailmap"     # optional
+```
+
+## Safety Guarantees
+
+- Never overwrites git-tracked files or untracked JSON files not owned by `stratum`.
+- Inside OneDrive paths, overlay skill directories are written as managed copies instead of NTFS junctions.
+- Removing a junction/symlink never deletes the target directory.
+- Shared worktree `<git-common-dir>/info/exclude` blocks are reference-counted across attached worktrees.

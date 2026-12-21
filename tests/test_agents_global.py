@@ -50,6 +50,7 @@ class GlobalAgentsTest(unittest.TestCase):
         c_text = claude_md.read_text(encoding="utf-8")
         self.assertIn("Default model: sonnet.", c_text)
         self.assertIn("@~/.stratum/core/AGENTS.md", c_text)
+        self.assertIn("@~/.stratum/core/docs/kodlama-metodolojisi.md", c_text)
         self.assertIn("@~/.stratum/personal/rules.md", c_text)
         self.assertTrue(personal_skill.is_dir() and not fs.is_link(personal_skill))
         self.assertTrue(fs.is_link(self.home / ".claude/skills/brainstorming"))
@@ -57,6 +58,7 @@ class GlobalAgentsTest(unittest.TestCase):
         # Antigravity
         gem_md = (self.home / ".gemini/config/AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("@[stratum-core](", gem_md)
+        self.assertIn("@[stratum-methodology](", gem_md)
         gem_skills = json.loads((self.home / ".gemini/config/skills.json").read_text(encoding="utf-8"))
         self.assertTrue(gem_skills["entries"])
 
