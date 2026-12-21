@@ -1,8 +1,10 @@
+import http.client
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
@@ -87,6 +89,11 @@ class LockTest(unittest.TestCase):
                 )
                 with self.assertRaises(lock.SyncError):
                     lock.load_lock(f)
+
+    def test_http_truncated_download_raises_sync_error(self):
+        with mock.patch("urllib.request.urlopen", side_effect=http.client.IncompleteRead(b"par", 10)):
+            with self.assertRaises(lock.SyncError):
+                lock._http("https://codeload.github.com/x/y/tar.gz/abc", {})
 
     def test_strip_prefixes_removes_namespace_keeps_prose(self):
         self.assertEqual(lock.strip_prefixes("use superpowers:writing-plans"), "use writing-plans")

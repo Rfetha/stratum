@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -195,7 +196,7 @@ def _http(url: str, headers: dict[str, str]) -> bytes:
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as resp:
             return resp.read()
-    except (urllib.error.URLError, TimeoutError) as exc:
+    except (urllib.error.URLError, TimeoutError, http.client.HTTPException) as exc:
         raise SyncError(f"{url}: {exc}") from exc
 
 
