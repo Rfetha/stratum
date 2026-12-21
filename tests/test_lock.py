@@ -77,6 +77,17 @@ class LockTest(unittest.TestCase):
         with self.assertRaises(lock.SyncError):
             lock.load_lock(bad_sha)
 
+    def test_load_lock_upstream_path_escaping_checkout_is_rejected(self):
+        for bad in ("../outside", "skills/../../outside", "/abs/skills/x", "C:/abs/skills/x"):
+            with self.subTest(path=bad):
+                f = self.root / "escape.lock"
+                f.write_text(
+                    make_lock_text([("x", "obra/superpowers", "main", SHA_A, bad)]),
+                    encoding="utf-8",
+                )
+                with self.assertRaises(lock.SyncError):
+                    lock.load_lock(f)
+
     def test_strip_prefixes_removes_namespace_keeps_prose(self):
         self.assertEqual(lock.strip_prefixes("use superpowers:writing-plans"), "use writing-plans")
         self.assertEqual(lock.strip_prefixes("see mattpocock-skills:pr"), "see pr")

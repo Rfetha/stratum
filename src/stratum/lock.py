@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from stratum.fs import atomic_replace_dir
 
@@ -51,6 +51,12 @@ Fetch = Callable[[Entry, Path], Path]
 Resolve = Callable[[str, str], str]
 
 
+def _escapes_checkout(path: str) -> bool:
+    # Why: entry.path is joined onto the extracted tarball root; ".." or an absolute path would read outside it.
+    posix, win = PurePosixPath(path), PureWindowsPath(path)
+    return posix.is_absolute() or win.is_absolute() or ".." in posix.parts or ".." in win.parts
+
+
 def load_lock(lock_path: Path) -> LockConfig:
     try:
         raw = tomllib.loads(lock_path.read_text(encoding="utf-8"))
@@ -68,6 +74,8 @@ def load_lock(lock_path: Path) -> LockConfig:
             raise SyncError(f"{lock_path}: duplicate skill '{entry.name}'")
         if not entry.is_local and not _SHA.fullmatch(entry.commit):
             raise SyncError(f"{lock_path}: '{entry.name}' commit is not a 40-char sha: {entry.commit!r}")
+        if not entry.is_local and _escapes_checkout(entry.path):
+            raise SyncError(f"{lock_path}: '{entry.name}' path escapes the upstream checkout: {entry.path!r}")
         seen.add(entry.name)
         entries.append(entry)
     return LockConfig(skills_dir=skills_dir, entries=entries)
