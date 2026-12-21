@@ -13,7 +13,9 @@ Done when: <acceptance criteria>
 Test command: <command>
 
 Post to the board by appending one line:
-  printf '%s\n' "@w<n> · <claim|finding|blocked|done> · <message>" >> "<absolute board path>"
+  cat >> "<absolute board path>" <<'SWARM'
+  @w<n> · <claim|finding|blocked|done> · <message>
+  SWARM
 
 1. Read the board, then post `claim`.
 2. Write a failing test, make it pass, commit. Small commits.

@@ -18,9 +18,11 @@ Test command: <command>   Baseline before the work: <result>
 4. For each criterion write what you ran and what it printed, or "not checked".
 
 Append one verdict line, then return your evidence:
-  printf '%s\n' "@verifier · verdict · pass <SHA>" >> "<absolute board path>"
-  (or "fail <SHA> <criterion and the input that breaks it>")
+  cat >> "<absolute board path>" <<'SWARM'
+  @verifier · verdict · <one of the three below>
+  SWARM
 
-`pass` needs every criterion checked by running something. Any unchecked one: say which
-in the verdict line.
+- `pass <SHA>`: every criterion checked by running something, and all hold.
+- `fail <SHA> <criterion and the input that breaks it>`
+- `incomplete <SHA> <criteria you could not check and why>`
 ```

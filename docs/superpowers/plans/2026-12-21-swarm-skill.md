@@ -22,16 +22,16 @@
 
 ## Tasks
 ### Task 1: RED baseline
-- [ ] Skill olmadan taze alt ajanlardan koordinasyon planı ve dispatch prompt'u iste; eksikleri kaydet.
+- [x] Skill olmadan taze alt ajanlardan koordinasyon planı ve dispatch prompt'u iste; eksikleri kaydet.
 
 ### Task 2: Skill
 **Files:** Create `src/stratum/assets/skills/swarm/{SKILL.md,worker-prompt.md,verifier-prompt.md}`;
 Modify `src/stratum/assets/AGENTS.md`, `README.md`, `llms.txt`, `tests/test_cli.py`.
-- [ ] `tests/test_cli.py`: `"29 core"` bekle, kırmızı gör.
-- [ ] Skill'i ve prompt'ları yaz; tabloya satır ekle; sayıları 29 yap.
-- [ ] `python -m unittest discover -s tests` yeşil. Commit: `feat: add swarm skill`.
+- [x] `tests/test_cli.py`: `"29 core"` bekle, kırmızı gör.
+- [x] Skill'i ve prompt'ları yaz; tabloya satır ekle; sayıları 29 yap.
+- [x] `python -m unittest discover -s tests` yeşil. Commit: `feat: add swarm skill`.
 
 ### Task 3: GREEN ve uçtan uca
-- [ ] Aynı senaryoyu skill ile koştur; baseline eksikleri kapanmış olmalı.
-- [ ] Deneme reposunda 3 parça: board'da her parça için `claim` ve `done`; gizli kabul kriterini doğrulayıcı yakalar.
-- [ ] Taze reviewer diff'i inceler; bulguları düzelt.
+- [x] Aynı senaryoyu skill ile koştur; baseline eksikleri kapanmış olmalı.
+- [x] Deneme reposunda 3 parça: board'da her parça için `claim` ve `done`; gizli kabul kriterini doğrulayıcı yakalar.
+- [x] Taze reviewer diff'i inceler; bulguları düzelt.

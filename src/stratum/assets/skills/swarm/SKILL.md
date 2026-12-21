@@ -28,17 +28,23 @@ More workers than independent pieces only adds conflicts.
 
 ## 3. Set up
 
-`<root>` = absolute path of the main checkout. `<run>` = `<yyyymmdd-hhmm>`.
+`<root>` = `git rev-parse --show-toplevel`, written out as an absolute path in every
+command and prompt (shell variables do not survive between calls). `<run>` = `<yyyymmdd-hhmm>`.
 
 ```bash
-echo ".swarm/" >> "$(git rev-parse --git-common-dir)/info/exclude"
-mkdir -p .swarm/<run>
-git worktree add -b swarm/<run>-main .swarm/<run>/main HEAD
-git worktree add -b swarm/<run>-<n> .swarm/<run>/w<n> swarm/<run>-main   # per piece
+printf '\n.swarm/\n' >> "$(git -C "<root>" rev-parse --path-format=absolute --git-common-dir)/info/exclude"
+mkdir -p "<root>/.swarm/<run>"
+git -C "<root>" worktree add -b swarm/<run>-main "<root>/.swarm/<run>/main" HEAD
+# per piece of the current wave only:
+git -C "<root>" worktree add -b swarm/<run>-<n> "<root>/.swarm/<run>/w<n>" swarm/<run>-main
 ```
 
-The board is `<root>/.swarm/<run>/board.md`. Always pass it to subagents as an absolute
-path. Start it with one `goal` line and one `piece` line per piece (files + criteria).
+A worktree has no ignored files: no installed dependencies, no `.env`. Set each one up,
+and confirm that its tests import **its own** code. An editable install points at the
+main checkout, so tests would pass without testing the change.
+
+The board is `<root>/.swarm/<run>/board.md`. Start it with one `goal` line and one
+`piece` line per piece (files + criteria).
 
 ## 4. Board
 
@@ -54,7 +60,7 @@ Append-only, one line per post, shared by everyone:
 | `finding` | something another agent needs to know |
 | `blocked` | cannot go on, and why |
 | `done` | commit SHA + test command and result |
-| `verdict` | verifier only: `pass <SHA>` or `fail <SHA> <reason>` |
+| `verdict` | verifier only: `pass <SHA>`, `fail <SHA> <reason>` or `incomplete <SHA> <unchecked>` |
 
 ## 5. Dispatch
 
@@ -64,21 +70,32 @@ response so they run in parallel. Use the user's configured subagent model.
 ## 6. Integrate
 
 Read the board. A piece is finished only if it has a `done` line whose SHA exists on its
-branch; a worker that returns without one gets re-dispatched once. Merge finished
-branches into `.swarm/<run>/main` one at a time and run the tests after each. A conflict
-or a new failure goes to a fix worker; you do not edit code yourself.
+branch; a worker that returns without one gets re-dispatched once. On `blocked`, change
+the split (file ownership or wave), post the new `piece` line and re-dispatch once. A
+piece that fails twice stays out: the run is not done, and the report says why.
 
-After a wave, create the next wave's worktrees from the updated `swarm/<run>-main`.
+Merge finished branches into `.swarm/<run>/main` one at a time and run the tests after
+each. After a wave, create the next wave's worktrees from the updated `swarm/<run>-main`.
+
+**Fix worker.** A conflict, a new failure or a `fail` verdict goes to one fix worker at a
+time, using the worker prompt with: worktree `.swarm/<run>/main` (leave the conflicted
+merge in place), files = whatever the fix needs, criteria = the failure to remove. You do
+not edit code yourself.
 
 ## 7. Verify
 
 Dispatch a fresh subagent from [verifier-prompt.md](verifier-prompt.md) on the final
-integration commit. On `fail`, send the reason to a fix worker, then verify again with a
-new verifier. After two failed fix rounds stop and report to the user.
+integration commit. On `fail`, run a fix worker, then verify again with a new verifier.
+After two failed fix rounds stop and report to the user. `incomplete` is not a pass:
+report what could not be checked and why.
 
 ## 8. Report
 
-Done means the last board `verdict` is `pass` for the current integration commit. Report:
-the branch, what the verifier ran and saw, and everything marked `not checked`. Leave
-merging into the user's branch to the user unless they approve it. Then remove the
-worktrees (`git worktree remove`); keep the branches and the board.
+Done means every piece is merged and the last board `verdict` is `pass` for the current
+integration commit. Report: the branch, what the verifier ran and saw, and everything
+marked `not checked`. Leave merging into the user's branch to the user unless they
+approve it.
+
+Then `git worktree remove` each worktree; keep the branches and the board. If removal is
+refused, look at `git status` there: only test or build output → `--force`; uncommitted
+source → keep the worktree and report it.
