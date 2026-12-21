@@ -40,7 +40,7 @@ sonucu bağımsız bir doğrulayıcıdan geçirmek. Hedef: hız ve daha az hata.
   kendiliğinden tetiklenmez.
 - Parçaları koordinatör atar; işçi board'dan iş seçmez. Düz dosyada kilit olmadığı için
   iki ajan aynı işi alabilirdi.
-- `subagent-driven-development` ve `dispatching-parallel-agents` değişmez. Farkı:
+- `subagent-driven-development` değişmez; `dispatching-parallel-agents` kaldırıldı. Farkı:
   paralel yazma + ortak board + son doğrulayıcı.
 - Alt ajanı olmayan araçta skill `executing-plans`'a yönlendirir.
 - Entegrasyon dalı `main`'e kullanıcı onayı olmadan birleştirilmez.

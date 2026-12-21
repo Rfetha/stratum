@@ -36,7 +36,7 @@ class CliSmokeTest(unittest.TestCase):
 
         code, out = self._run("status")
         self.assertEqual(code, 0)
-        self.assertIn("29 core", out)
+        self.assertIn("28 core", out)
 
         code, out = self._run("skills", "list")
         self.assertEqual(code, 0)
