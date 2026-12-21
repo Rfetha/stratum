@@ -14,7 +14,7 @@ stratum is a zero-dependency Python >= 3.12 CLI installed via `uv tool install`.
 ## Machine Layout (`~/.stratum/`)
 
 - `state.json` — Local OS state (core version/mode, overlays, workspaces, attached repos). Never share across OSes.
-- `core/` — Universal `AGENTS.md`, methodology, 27 design patterns, 28 skills, optional Pi example extensions.
+- `core/` — Universal `AGENTS.md`, methodology, 27 design patterns, 29 skills, optional Pi example extensions.
 - `overlays/<name>/` — Materialized overlays (excluded from target repos via `<git-common-dir>/info/exclude`).
 - `personal/` — Cross-agent `rules.md` and `skills/` (personal skills override core; never overwritten by updates).
 - `memory/` — Vendor-neutral plain-Markdown knowledge base (`index.json`, `global/MEMORY.md`, `projects/<slug>/`).

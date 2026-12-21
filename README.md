@@ -26,7 +26,7 @@ stratum overlay add github:<owner>/<overlay-repo> --workspace ~/work
 
 ## 4-Layer Architecture (`~/.stratum/`)
 
-- `core/` — Universal methodology, 27 design patterns, 28 skills, and optional Pi examples.
+- `core/` — Universal methodology, 27 design patterns, 29 skills, and optional Pi examples.
 - `overlays/<name>/` — Workspace-scoped rules, skills, MCP, and LSP configs attached via `.git/info/exclude` (never dirties tracked files; uses managed copies inside OneDrive).
 - `personal/` — Cross-agent `rules.md` and `skills/` (overrides `core/`, never overwritten by updates).
 - `memory/` — Shared plain-Markdown knowledge base (`global/` + `projects/<slug>/` indexed by git remote & paths so switching harnesses never loses context).

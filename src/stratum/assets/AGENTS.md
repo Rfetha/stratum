@@ -13,6 +13,7 @@ Her işe aşağıdan ilgili skill'i yükleyerek başla; birden fazla satır tutu
 |---|---|
 | Yeni özellik, ekran, davranış değişikliği | `brainstorming` → `writing-plans`; `spec + plan` işinde onaydan ve yürütmeden önce `goldfish-review` |
 | Plan yürütme | `executing-plans` · `subagent-driven-development` |
+| Kullanıcı "swarm" isterse: alt ajanlarla paralel iş | `swarm` |
 | Her kod değişikliği | `test-driven-development` |
 | Bug, kırık test, beklenmeyen davranış | `systematic-debugging`; aynı varsayıma dayanan iki fix düştüyse `attack-the-premise` |
 | "Bitti" / "geçiyor" demeden önce | `verification-before-completion` |
