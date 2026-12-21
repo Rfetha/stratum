@@ -1,0 +1,12 @@
+--- a/code-reviewer.md
++++ b/code-reviewer.md
+@@ -124,6 +124,9 @@
+     - What's wrong
+     - Why it matters
+     - How to fix (if not obvious)
++    - Evidence: the command you ran and its output, or the failing test.
++      An issue you did not show by running something cannot be Critical
++      or Important; list it under Minor as "unverified".
+ 
+     ### Recommendations
+     [Improvements for code quality, architecture, or process]

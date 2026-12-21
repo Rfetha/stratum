@@ -1,0 +1,206 @@
+# Upstream skill lockfile. Update with `stratum upstream update`.
+
+skills_dir = "src/stratum/assets/skills"
+
+[[skill]]
+name = "brainstorming"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/brainstorming"
+
+[[skill]]
+name = "writing-plans"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/writing-plans"
+
+[[skill]]
+name = "executing-plans"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/executing-plans"
+
+[[skill]]
+name = "subagent-driven-development"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/subagent-driven-development"
+
+[[skill]]
+name = "dispatching-parallel-agents"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/dispatching-parallel-agents"
+
+[[skill]]
+name = "test-driven-development"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/test-driven-development"
+
+[[skill]]
+name = "systematic-debugging"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/systematic-debugging"
+
+[[skill]]
+name = "verification-before-completion"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/verification-before-completion"
+
+[[skill]]
+name = "requesting-code-review"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/requesting-code-review"
+
+[[skill]]
+name = "receiving-code-review"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/receiving-code-review"
+
+[[skill]]
+name = "using-git-worktrees"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/using-git-worktrees"
+
+[[skill]]
+name = "finishing-a-development-branch"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/finishing-a-development-branch"
+
+[[skill]]
+name = "writing-skills"
+repo = "obra/superpowers"
+ref = "main"
+commit = "22f0b463e7a5e579904dd6211a520321035526f7"
+path = "skills/writing-skills"
+
+[[skill]]
+name = "domain-modeling"
+repo = "mattpocock/skills"
+ref = "main"
+commit = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+path = "skills/engineering/domain-modeling"
+
+[[skill]]
+name = "prototype"
+repo = "mattpocock/skills"
+ref = "main"
+commit = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+path = "skills/engineering/prototype"
+
+[[skill]]
+name = "research"
+repo = "mattpocock/skills"
+ref = "main"
+commit = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+path = "skills/engineering/research"
+
+[[skill]]
+name = "pr"
+repo = "mattpocock/skills"
+ref = "main"
+commit = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+path = "skills/engineering/pr"
+
+[[skill]]
+name = "writing-for-agents"
+repo = "mattpocock/skills"
+ref = "main"
+commit = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+path = "skills/productivity/writing-for-agents"
+
+[[skill]]
+name = "grilling"
+repo = "mattpocock/skills"
+ref = "main"
+commit = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+path = "skills/productivity/grilling"
+
+[[skill]]
+name = "impeccable"
+repo = "pbakaus/impeccable"
+ref = "main"
+commit = "b49177d32788f2dc585c42831d845dacf1ebed2c"
+path = "plugin/skills/impeccable"
+
+[[skill]]
+name = "attack-the-premise"
+repo = "cursor/plugins"
+ref = "main"
+commit = "0b46ec399d55f2829e88822998f53b84944837d3"
+path = "pstack/skills/principle-attack-the-premise"
+
+[[skill]]
+name = "blast-radius"
+repo = "cursor/plugins"
+ref = "main"
+commit = "0b46ec399d55f2829e88822998f53b84944837d3"
+path = "pstack/skills/blast-radius"
+
+[[skill]]
+name = "why"
+repo = "cursor/plugins"
+ref = "main"
+commit = "0b46ec399d55f2829e88822998f53b84944837d3"
+path = "pstack/skills/why"
+
+[[skill]]
+name = "architecture-design"
+repo = "local"
+ref = "-"
+commit = "-"
+path = "-"
+
+[[skill]]
+name = "architecture-review"
+repo = "local"
+ref = "-"
+commit = "-"
+path = "-"
+
+[[skill]]
+name = "architecture-refactor"
+repo = "local"
+ref = "-"
+commit = "-"
+path = "-"
+
+[[skill]]
+name = "rfetha-teacher"
+repo = "local"
+ref = "-"
+commit = "-"
+path = "-"
+
+[[skill]]
+name = "goldfish-review"
+repo = "local"
+ref = "-"
+commit = "-"
+path = "-"
+
+[[skill]]
+name = "drawing-diagrams"
+repo = "local"
+ref = "-"
+commit = "-"
+path = "-"
