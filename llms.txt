@@ -45,6 +45,8 @@ stratum is a zero-dependency Python >= 3.12 CLI installed via `uv tool install`.
 - `stratum memory migrate-claude [--dry-run] [--no-backup] [--include-temp]` — Recovers real `cwd` from session `.jsonl` files, skips empty/temp dirs, preserves sibling `MEMORY.md` as `MEMORY.top-level.md`, verifies copy count, keeps `.bak-<ts>` backup by default.
 - `stratum upstream {sync|check|outdated|update} [--root <dir>]` — Single-tree `skills.lock` maintainer CLI.
 
+Scope: the CLI above is the whole interface. There is no TUI and none is planned; a missing query becomes a new subcommand.
+
 ## Shared Memory Protocol (For Agents)
 
 1. Read `~/.stratum/memory/global/MEMORY.md` and the `MEMORY.md` inside the directory printed by `stratum memory path` when project context matters.

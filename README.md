@@ -46,6 +46,8 @@ stratum memory {path [--init],list,search <query>,link,migrate-claude [--dry-run
 stratum upstream {sync,check,outdated,update} [--root <dir>]
 ```
 
+Scope: stratum is CLI-only by design. There is no TUI; missing queries become new `stratum` subcommands.
+
 ## Türkçe Özet
 
 `stratum`, Claude Code, Antigravity (`agy`), OpenCode ve Pi gibi kodlama ajanlarının üstünde duran, sıfır harici bağımlılıklı SDLC + eklenti (overlay) + ortak hafıza katmanıdır. Evrensel çekirdek `~/.stratum/core/`, şirket veya araştırma eklentileri sadece ilgili workspace repolarına (git-dışı `.git/info/exclude` ile), kişisel kurallar `~/.stratum/personal/` altında ve tüm ajanların ortak hafızası `~/.stratum/memory/` altında düz Markdown olarak yaşar.
