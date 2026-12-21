@@ -12,7 +12,7 @@ from stratum import backup, core, memory, state
 
 class BackupTest(unittest.TestCase):
     def setUp(self):
-        self.home = Path(tempfile.mkdtemp())
+        self.home = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.home, True)
 
     def test_create_backup_zips_personal_memory_and_state(self):

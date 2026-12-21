@@ -15,7 +15,7 @@ from stratum import fs
 
 class DirLinkTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.tmp, True)
 
     def test_make_and_remove_link_preserves_target_files(self):
@@ -81,7 +81,7 @@ class OneDriveTest(unittest.TestCase):
 
 class AtomicOpsTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.tmp, True)
 
     def test_atomic_replace_dir_swaps_content(self):
@@ -117,7 +117,7 @@ class AtomicOpsTest(unittest.TestCase):
 
 class ManagedBlockTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.tmp, True)
 
     def test_upsert_preserves_personal_text_and_is_idempotent(self):
@@ -153,7 +153,7 @@ class ManagedBlockTest(unittest.TestCase):
 
 class GitHelpersTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.repo = self.tmp / "repo"
         self.repo.mkdir()

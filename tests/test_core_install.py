@@ -11,7 +11,7 @@ from stratum import core, fs
 
 class CoreInstallTest(unittest.TestCase):
     def setUp(self):
-        self.home = Path(tempfile.mkdtemp())
+        self.home = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.home, True)
 
     def test_materialize_core_copies_packaged_assets(self):
@@ -21,7 +21,7 @@ class CoreInstallTest(unittest.TestCase):
         self.assertFalse(fs.is_link(cdir))
 
     def test_materialize_core_dev_mode_links_repo_assets(self):
-        dev_repo = Path(tempfile.mkdtemp())
+        dev_repo = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, dev_repo, True)
         assets = dev_repo / "src/stratum/assets"
         assets.mkdir(parents=True)
@@ -53,7 +53,7 @@ class CoreInstallTest(unittest.TestCase):
 
     def test_adopt_personal_skill_moves_real_dir_and_refuses_links(self):
         core.ensure_personal(self.home)
-        src = Path(tempfile.mkdtemp()) / "my-skill"
+        src = Path(tempfile.mkdtemp()).resolve() / "my-skill"
         src.mkdir(parents=True)
         (src / "SKILL.md").write_text("# my skill\n", encoding="utf-8")
         self.addCleanup(shutil.rmtree, src.parent, True)
@@ -70,7 +70,7 @@ class CoreInstallTest(unittest.TestCase):
         self.assertFalse(src.exists())
 
     def test_setup_shared_home_links_personal_and_memory(self):
-        shared = Path(tempfile.mkdtemp()) / "win_stratum"
+        shared = Path(tempfile.mkdtemp()).resolve() / "win_stratum"
         shared.mkdir(parents=True)
         self.addCleanup(shutil.rmtree, shared.parent, True)
 
@@ -82,7 +82,7 @@ class CoreInstallTest(unittest.TestCase):
         fs.remove_link(self.home / ".stratum/memory")
 
     def test_setup_shared_home_refuses_non_empty_local_dir(self):
-        shared = Path(tempfile.mkdtemp()) / "win_stratum"
+        shared = Path(tempfile.mkdtemp()).resolve() / "win_stratum"
         shared.mkdir(parents=True)
         self.addCleanup(shutil.rmtree, shared.parent, True)
 

@@ -13,7 +13,7 @@ from stratum import cli, fs
 
 class CliSmokeTest(unittest.TestCase):
     def setUp(self):
-        self.home = Path(tempfile.mkdtemp())
+        self.home = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.home, True)
 
     def tearDown(self):

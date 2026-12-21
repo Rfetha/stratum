@@ -23,7 +23,7 @@ def init_repo_with_origin(path: Path, remote_url: str | None = None) -> None:
 
 class MemoryTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.home = self.tmp / "home"
         self.home.mkdir()

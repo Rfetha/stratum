@@ -11,7 +11,7 @@ from stratum import state
 
 class StateTest(unittest.TestCase):
     def setUp(self):
-        self.home = Path(tempfile.mkdtemp())
+        self.home = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.home, True)
 
     def test_load_missing_returns_empty_state(self):

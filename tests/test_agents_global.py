@@ -12,7 +12,7 @@ from stratum import agents, core, fs
 
 class GlobalAgentsTest(unittest.TestCase):
     def setUp(self):
-        self.home = Path(tempfile.mkdtemp())
+        self.home = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.home, True)
         core.materialize_core(self.home)
         core.ensure_personal(self.home)
@@ -79,7 +79,7 @@ class GlobalAgentsTest(unittest.TestCase):
         self.assertEqual(warnings2, [])
 
     def test_foreign_link_warns_unless_replace_links(self):
-        foreign_target = Path(tempfile.mkdtemp()) / "brainstorming"
+        foreign_target = Path(tempfile.mkdtemp()).resolve() / "brainstorming"
         foreign_target.mkdir(parents=True)
         self.addCleanup(shutil.rmtree, foreign_target.parent, True)
 

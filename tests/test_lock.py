@@ -35,7 +35,7 @@ def fake_fetch(entry, scratch: Path) -> Path:
 
 class LockTest(unittest.TestCase):
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp())
+        self.root = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.root, True)
         local = self.root / "src/stratum/assets/skills/local-one"
         local.mkdir(parents=True)
