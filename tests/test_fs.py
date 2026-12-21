@@ -74,9 +74,10 @@ class OneDriveTest(unittest.TestCase):
         self.assertFalse(fs.is_onedrive_path(Path(r"C:\Users\demo\code\repo")))
 
     def test_detects_onedrive_env_prefix(self):
-        with mock.patch.dict(os.environ, {"OneDriveCommercial": r"C:\Sync\CorpDrive"}, clear=False):
-            self.assertTrue(fs.is_onedrive_path(Path(r"C:\Sync\CorpDrive\projects\app")))
-            self.assertFalse(fs.is_onedrive_path(Path(r"C:\Sync\Other\app")))
+        base = Path(tempfile.gettempdir()) / "CorpDrive"
+        with mock.patch.dict(os.environ, {"OneDriveCommercial": str(base)}, clear=False):
+            self.assertTrue(fs.is_onedrive_path(base / "projects" / "app"))
+            self.assertFalse(fs.is_onedrive_path(base.parent / "Other" / "app"))
 
 
 class AtomicOpsTest(unittest.TestCase):
