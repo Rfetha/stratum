@@ -1,0 +1,3 @@
+src/stratum/assets/skills/** -text
+patches/*.patch -text
+*.sh text eol=lf
